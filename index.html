@@ -1,1150 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>olive class gaming hub</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-
-
-<style>
-
-*{
-box-sizing:border-box;
-}
-
-
-body{
-
-margin:0;
-
-font-family:'Orbitron',sans-serif;
-
-background:black;
-
-color:white;
-
-overflow:hidden;
-
-}
-
-
-
-canvas{
-
-position:fixed;
-
-inset:0;
-
-z-index:-1;
-
-}
-
-
-
-/* HEADER */
-
-header{
-
-text-align:center;
-
-padding:20px;
-
-text-shadow:0 0 20px cyan;
-
-}
-
-
-header h1{
-
-margin:0;
-
-font-size:22px;
-
-text-transform:lowercase;
-
-}
-
-
-header p{
-
-font-size:11px;
-
-opacity:.7;
-
-}
-
-
-
-/* GAME AREA */
-
-
-.menu{
-
-padding:30px;
-
-margin-left:40px;
-
-overflow:hidden;
-
-}
-
-
-
-.track{
-
-display:flex;
-
-gap:20px;
-
-transition:.5s;
-
-}
-
-
-
-.game{
-
-min-width:170px;
-
-padding:15px;
-
-border-radius:12px;
-
-background:rgba(255,255,255,.05);
-
-border:2px solid cyan;
-
-text-align:center;
-
-opacity:.6;
-
-transform:scale(.9);
-
-transition:.3s;
-
-}
-
-
-
-.game.selected{
-
-opacity:1;
-
-transform:scale(1.15);
-
-border-color:#ff00ff;
-
-box-shadow:0 0 30px cyan;
-
-}
-
-
-
-.game button{
-
-margin-top:10px;
-
-padding:10px 15px;
-
-border-radius:10px;
-
-background:black;
-
-color:#00ffff;
-
-border:2px solid cyan;
-
-font-family:Orbitron;
-
-}
-
-
-
-/* D PAD */
-
-
-.dpad{
-
-position:fixed;
-
-bottom:140px;
-
-left:50%;
-
-transform:translateX(-50%);
-
-display:flex;
-
-gap:20px;
-
-}
-
-
-.dpad button{
-
-width:75px;
-
-height:75px;
-
-font-size:25px;
-
-border-radius:20px;
-
-background:black;
-
-color:#00ffff;
-
-border:2px solid cyan;
-
-box-shadow:0 0 20px cyan;
-
-}
-
-
-
-/* CONTROLS */
-
-
-#controls{
-
-position:fixed;
-
-right:15px;
-
-bottom:15px;
-
-display:flex;
-
-flex-direction:column;
-
-gap:10px;
-
-padding:15px;
-
-background:rgba(0,0,0,.7);
-
-border-radius:15px;
-
-border:2px solid cyan;
-
-box-shadow:0 0 20px cyan;
-
-}
-
-
-
-button,
-select,
-input{
-
-font-family:'Orbitron',sans-serif;
-
-}
-
-
-
-#musicBtn{
-
-padding:12px;
-
-background:black;
-
-color:#ff00ff;
-
-border:2px solid #ff00ff;
-
-border-radius:10px;
-
-}
-
-
-
-select{
-
-background:black;
-
-color:#00ffff;
-
-border:2px solid cyan;
-
-padding:7px;
-
-}
-
-
-
-input{
-
-accent-color:#00ffff;
-
-}
-
-
-
-label{
-
-color:#00ffff;
-
-font-size:12px;
-
-}
-
-
-
-#secretInput{
-
-background:black;
-
-color:#00ffff;
-
-border:2px solid cyan;
-
-border-radius:8px;
-
-padding:7px;
-
-}
-
-
-
-/* VISUALIZER */
-
-
-.visualizer{
-
-height:50px;
-
-display:flex;
-
-gap:5px;
-
-align-items:end;
-
-}
-
-
-
-.bar{
-
-width:8px;
-
-height:10px;
-
-background:#00ffff;
-
-box-shadow:0 0 15px cyan;
-
-}
-
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gojo Vector Headbop &amp; Hollow Purple</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 35%, #16102c 0%, #07070d 72%);
+      color: #f4f4ff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 20px;
+    }
+
+    .app {
+      width: min(760px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stage-wrap {
+      width: 100%;
+      background: rgba(12, 12, 24, 0.85);
+      border: 1px solid rgba(155, 130, 255, 0.3);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    svg#scene {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      display: block;
+      border-radius: 12px;
+      background: #090914;
+    }
+
+    .controls {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(16, 16, 32, 0.9);
+      border: 1px solid rgba(155, 130, 255, 0.25);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button[data-mode] {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(180, 165, 255, 0.35);
+      background: #141428;
+      color: #e6e4ff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button[data-mode]:hover {
+      transform: translateY(-1px);
+      border-color: #b58cff;
+    }
+
+    button[data-mode="headbop"].active {
+      background: #2b2654;
+      border-color: #a69cff;
+      box-shadow: 0 0 14px rgba(166, 156, 255, 0.35);
+    }
+
+    button[data-mode="blue"].active {
+      background: #11355e;
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+    }
+
+    button[data-mode="red"].active {
+      background: #591426;
+      border-color: #fb7185;
+      box-shadow: 0 0 16px rgba(251, 113, 133, 0.5);
+    }
+
+    button[data-mode="purple"].active {
+      background: #3d1666;
+      border-color: #c084fc;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.65);
+    }
+
+    .bpm-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    input[type="range"] {
+      width: 140px;
+      accent-color: #b58cff;
+      cursor: pointer;
+    }
+  </style>
 </head>
-
-
 <body>
-
-
-<canvas id="bg"></canvas>
-
-
-
-<header>
-
-<h1>olive class gaming hub</h1>
-
-<p>created by moiz</p>
-
-</header>
-
-
-
-<div class="menu">
-
-<div class="track" id="track"></div>
-
-</div>
-<div class="dpad">
-
-<button onclick="move(-1)">⬅</button>
-
-<button onclick="move(1)">➡</button>
-
-</div>
-
-
-
-
-<div id="controls">
-
-
-<button id="musicBtn">
-▶ play music
-</button>
-
-
-
-<select id="songPicker">
-
-<option value="4 RAWS.mp3">
-4 RAWS
-</option>
-
-
-<option value="Misery.mp3">
-Misery
-</option>
-
-
-<option value="Meant To Be.mp3">
-Meant To Be
-</option>
-
-
-<option value="Why.mp3">
-Why You Bulleh Me Phonk
-</option>
-
-
-<option value="Fein.mp3">
-Fein
-</option>
-
-
-</select>
-
-
-
-
-<label>
-volume
-</label>
-
-
-<input id="volume" type="range" min="0" max="1" step="0.01" value="0.7">
-
-
-
-
-
-<label>
-star speed
-</label>
-
-
-<input id="speed" type="range" min="0.2" max="3" step="0.1" value="1">
-
-
-
-
-
-<div class="visualizer">
-
-
-<div class="bar"></div>
-
-<div class="bar"></div>
-
-<div class="bar"></div>
-
-<div class="bar"></div>
-
-<div class="bar"></div>
-
-<div class="bar"></div>
-
-
-</div>
-
-
-
-
-
-<label>
-secret code
-</label>
-
-
-<input id="secretInput" placeholder="enter code...">
-
-
-
-</div>
-
-
-
-
-
-
-<audio id="music" loop>
-
-
-<source src="4 RAWS.mp3" type="audio/mpeg">
-
-
-</audio>
-
-
-
-
-
-<style>
-
-
-/* NEON BUTTONS */
-
-
-button{
-
-font-family:'Orbitron',sans-serif;
-
-padding:12px 18px;
-
-background:black;
-
-color:#00ffff;
-
-border:2px solid cyan;
-
-border-radius:12px;
-
-cursor:pointer;
-
-box-shadow:
-0 0 10px cyan,
-0 0 25px cyan inset;
-
-transition:.3s;
-
-}
-
-
-
-button:hover{
-
-color:white;
-
-border-color:#ff00ff;
-
-box-shadow:
-0 0 20px #ff00ff,
-0 0 40px cyan;
-
-transform:scale(1.08);
-
-}
-
-
-
-#musicBtn{
-
-color:#ff00ff;
-
-border-color:#ff00ff;
-
-box-shadow:
-0 0 15px #ff00ff;
-
-}
-
-
-
-#musicBtn:hover{
-
-background:#ff00ff;
-
-color:black;
-
-box-shadow:
-0 0 30px #ff00ff;
-
-}
-
-
-
-</style>
-
-
-
-
-<script>
-const music = document.getElementById("music");
-const musicBtn = document.getElementById("musicBtn");
-const songPicker = document.getElementById("songPicker");
-const volume = document.getElementById("volume");
-
-
-let playing = false;
-
-
-
-/* MUSIC */
-
-
-music.volume = volume.value;
-
-
-
-musicBtn.onclick = async ()=>{
-
-
-if(!playing){
-
-
-await music.play();
-
-
-playing = true;
-
-
-musicBtn.innerHTML="⏸ pause music";
-
-
-}else{
-
-
-music.pause();
-
-
-playing=false;
-
-
-musicBtn.innerHTML="▶ play music";
-
-
-}
-
-
-};
-
-
-
-
-
-songPicker.onchange=()=>{
-
-
-music.src=songPicker.value;
-
-
-if(playing){
-
-music.play();
-
-}
-
-
-};
-
-
-
-
-
-volume.oninput=()=>{
-
-
-music.volume=volume.value;
-
-
-};
-
-
-
-
-
-
-/* AUDIO VISUALIZER */
-
-
-let audioCtx;
-
-let analyser;
-
-let source;
-
-let data;
-
-
-
-function setupAudio(){
-
-
-if(audioCtx)return;
-
-
-audioCtx=new AudioContext();
-
-
-source=audioCtx.createMediaElementSource(music);
-
-
-analyser=audioCtx.createAnalyser();
-
-
-analyser.fftSize=256;
-
-
-source.connect(analyser);
-
-
-analyser.connect(audioCtx.destination);
-
-
-data=new Uint8Array(analyser.frequencyBinCount);
-
-
-}
-
-
-
-
-musicBtn.addEventListener("click",()=>{
-
-
-setupAudio();
-
-
-if(audioCtx){
-
-audioCtx.resume();
-
-}
-
-
-});
-
-
-
-
-
-
-const bars=document.querySelectorAll(".bar");
-
-
-
-function animateBars(){
-
-
-if(analyser){
-
-
-analyser.getByteFrequencyData(data);
-
-
-
-bars.forEach((bar,i)=>{
-
-
-bar.style.height=(10+data[i]/3)+"px";
-
-
-});
-
-
-}
-
-
-
-requestAnimationFrame(animateBars);
-
-
-}
-
-
-animateBars();
-
-
-
-
-
-
-
-/* STAR BACKGROUND */
-
-
-const canvas=document.getElementById("bg");
-
-const ctx=canvas.getContext("2d");
-
-
-
-function resize(){
-
-
-canvas.width=innerWidth;
-
-canvas.height=innerHeight;
-
-
-}
-
-
-
-resize();
-
-
-window.addEventListener("resize",resize);
-
-
-
-
-let stars=[];
-
-
-
-for(let i=0;i<150;i++){
-
-
-stars.push({
-
-x:Math.random()*canvas.width,
-
-y:Math.random()*canvas.height,
-
-r:Math.random()*2,
-
-s:Math.random()+0.3
-
-});
-
-
-}
-
-
-
-
-
-let starSpeed=1;
-
-
-
-document.getElementById("speed").oninput=(e)=>{
-
-
-starSpeed=e.target.value;
-
-
-};
-
-
-
-
-function draw(){
-
-
-ctx.fillStyle="black";
-
-
-ctx.fillRect(
-0,
-0,
-canvas.width,
-canvas.height
-);
-
-
-
-
-stars.forEach(s=>{
-
-
-s.y+=s.s*starSpeed;
-
-
-
-if(s.y>canvas.height){
-
-
-s.y=0;
-
-
-}
-
-
-
-
-
-ctx.fillStyle="cyan";
-
-
-ctx.beginPath();
-
-
-ctx.arc(
-s.x,
-s.y,
-s.r,
-0,
-Math.PI*2
-);
-
-
-ctx.fill();
-
-
-
-});
-
-
-
-requestAnimationFrame(draw);
-
-
-}
-
-
-
-draw();
-
-
-
-
-
-
-/* SECRET CODE */
-
-
-document.getElementById("secretInput").addEventListener("keydown",(e)=>{
-
-
-if(e.key==="Enter"){
-
-
-if(e.target.value.toLowerCase()=="safwaan"){
-
-
-document.body.style.filter="hue-rotate(90deg)";
-
-
-
-setTimeout(()=>{
-
-
-document.body.style.filter="none";
-
-
-},60000);
-
-
-
-}
-
-
-}
-
-
-});
-const games=[
-
-"Poki",
-"CrazyGames",
-"Y8",
-"Coolmath",
-"2048",
-"Tetris",
-"Run 3",
-"Snake",
-"Pac-Man",
-"Flappy Bird",
-"Cookie Clicker",
-"Fireboy and Watergirl",
-"Retro Bowl",
-"Basket Random",
-"Drift Boss",
-"Getaway Shootout",
-"World's Hardest Game",
-"Stickman Hook",
-"Geometry Dash",
-"Paper.io",
-"Slither.io",
-"Agar.io",
-"Vex",
-"Basketball Stars",
-"Action Games"
-
-];
-
-
-
-const links={
-
-"Poki":"https://poki.com",
-
-"CrazyGames":"https://crazygames.com",
-
-"Y8":"https://y8.com",
-
-"Coolmath":"https://coolmathgames.com",
-
-"2048":"https://play2048.co",
-
-"Tetris":"https://tetris.com",
-
-"Run 3":"https://run3.io",
-
-"Snake":"https://playsnake.org",
-
-"Pac-Man":"https://worldsbiggestpacman.com",
-
-"Flappy Bird":"https://flappybird.io",
-
-"Cookie Clicker":"https://orteil.dashnet.org/cookieclicker/",
-
-"Fireboy and Watergirl":"https://www.coolmathgames.com/0-fireboy-and-water-girl",
-
-"Retro Bowl":"https://retrobowlgame.com",
-
-"Basket Random":"https://basket-random.com",
-
-"Drift Boss":"https://driftboss.io",
-
-"Getaway Shootout":"https://poki.com/en/g/getaway-shootout",
-
-"World's Hardest Game":"https://www.coolmathgames.com/0-the-worlds-hardest-game",
-
-"Stickman Hook":"https://stickmanhook.com",
-
-"Geometry Dash":"https://geometrydash.io",
-
-"Paper.io":"https://paper-io.com",
-
-"Slither.io":"https://slither.io",
-
-"Agar.io":"https://agar.io",
-
-"Vex":"https://vex3game.com",
-
-"Basketball Stars":"https://basketball-stars.io",
-
-"Action Games":"https://poki.com/en/action"
-
-};
-
-
-
-
-
-const track=document.getElementById("track");
-
-
-
-
-
-games.forEach(game=>{
-
-
-let card=document.createElement("div");
-
-
-card.className="game";
-
-
-
-card.innerHTML=`
-
-<h3>${game}</h3>
-
-<button onclick="openGame('${game}')">
-play
-</button>
-
-`;
-
-
-
-track.appendChild(card);
-
-
-});
-
-
-
-
-
-
-const cards=document.querySelectorAll(".game");
-
-
-let index=0;
-
-
-
-
-
-function update(){
-
-
-cards.forEach((card,i)=>{
-
-
-card.classList.remove("selected");
-
-
-
-if(i===index){
-
-
-card.classList.add("selected");
-
-
-}
-
-
-});
-
-
-
-track.style.transform=
-
-`translateX(${-index*190}px)`;
-
-
-}
-
-
-
-
-
-
-function move(dir){
-
-
-index=(index+dir+cards.length)%cards.length;
-
-
-update();
-
-
-}
-
-
-
-
-
-
-function openGame(name){
-
-
-window.open(links[name],"_blank");
-
-
-}
-
-
-
-update();
-
-
-
-</script>
-
-
-</body>
-
-
-</html>
+  <main class="app">
+    <div class="stage-wrap">
+      <svg id="scene" viewBox="0 0 700 420" role="img" aria-label="Vector Gojo headbop and Hollow Purple animation">
+        <defs>
+          <radialGradient id="blueGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e0f2fe" />
+            <stop offset="45%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.1" />
+          </radialGradient>
+
+          <radialGradient id="redGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe4e6" />
+            <stop offset="45%" stop-color="#fb7185" />
+            <stop offset="100%" stop-color="#be123c" stop-opacity="0.1" />
+          </radialGradient>
+
+          <radialGradient id="purpleGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#faf5ff" />
+            <stop offset="35%" stop-color="#e879f9" />
+            <stop offset="72%" stop-color="#7e22ce" />
+            <stop offset="100%" stop-color="#3b0764" stop-opacity="0.08" />
+          </radialGradient>
+
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Ambient aura behind character -->
+        <circle id="aura" cx="270" cy="225" r="110" fill="#7c3aed" opacity="0.08" />
+
+        <!-- Torso & high collar -->
+        <g id="torsoGroup">
+          <path d="M 195 420 L 212 285 Q 270 265 328 285 L 345 420 Z" fill="#171929" stroke="#2c304d" stroke-width="3" />
+          <path d="M 232 282 L 270 335 L 308 282" fill="none" stroke="#313659" stroke-width="5" stroke-linejoin="round" />
+          <rect x="234" y="252" width="72" height="34" rx="10" fill="#1e2238" stroke="#383e66" stroke-width="3" />
+        </g>
+
+        <!-- Head & spiky hair rig -->
+        <g id="headGroup" transform="translate(270, 178)">
+          <!-- Back hair spikes -->
+          <polygon points="-58,-18 -88,-32 -52,-38" fill="#e2e8f0" />
+          <polygon points="58,-18 88,-32 52,-38" fill="#e2e8f0" />
+
+          <!-- Face -->
+          <path d="M -46 -32 Q -46 36 0 46 Q 46 36 46 -32 Q 46 -58 0 -58 Q -46 -58 -46 -32 Z"
+                fill="#fde6d8" stroke="#1e1b2e" stroke-width="3" />
+
+          <!-- Blindfold & glowing eyes hint -->
+          <rect x="-48" y="-22" width="96" height="22" rx="6" fill="#111322" stroke="#282d4a" stroke-width="2" />
+          <circle cx="-18" cy="-11" r="4" fill="#38bdf8" opacity="0.85" />
+          <circle cx="18" cy="-11" r="4" fill="#38bdf8" opacity="0.85" />
+
+          <!-- Smirk -->
+          <path d="M -10 22 Q 4 28 15 20" fill="none" stroke="#1e1b2e" stroke-width

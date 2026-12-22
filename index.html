@@ -1,181 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gojo Vector Headbop &amp; Hollow Purple</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 50% 35%, #16102c 0%, #07070d 72%);
-      color: #f4f4ff;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding: 20px;
-    }
-
-    .app {
-      width: min(760px, 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .stage-wrap {
-      width: 100%;
-      background: rgba(12, 12, 24, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.3);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    svg#scene {
-      width: 100%;
-      height: auto;
-      max-height: 460px;
-      display: block;
-      border-radius: 12px;
-      background: #090914;
-    }
-
-    .controls {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(16, 16, 32, 0.9);
-      border: 1px solid rgba(155, 130, 255, 0.25);
-      border-radius: 14px;
-      padding: 14px 18px;
-    }
-
-    .mode-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button[data-mode] {
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: 1px solid rgba(180, 165, 255, 0.35);
-      background: #141428;
-      color: #e6e4ff;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    button[data-mode]:hover {
-      transform: translateY(-1px);
-      border-color: #b58cff;
-    }
-
-    button[data-mode="headbop"].active {
-      background: #2b2654;
-      border-color: #a69cff;
-      box-shadow: 0 0 14px rgba(166, 156, 255, 0.35);
-    }
-
-    button[data-mode="blue"].active {
-      background: #11355e;
-      border-color: #38bdf8;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
-    }
-
-    button[data-mode="red"].active {
-      background: #591426;
-      border-color: #fb7185;
-      box-shadow: 0 0 16px rgba(251, 113, 133, 0.5);
-    }
-
-    button[data-mode="purple"].active {
-      background: #3d1666;
-      border-color: #c084fc;
-      box-shadow: 0 0 18px rgba(192, 132, 252, 0.65);
-    }
-
-    .bpm-control {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-    }
-
-    input[type="range"] {
-      width: 140px;
-      accent-color: #b58cff;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>IN THIS TOWN AI — Shorts Studio</title>
+<style>
+:root{--bg:#080b16;--panel:#11172a;--panel2:#171f36;--line:#293451;--text:#f4f6ff;--muted:#a3aec9;--blue:#6c8cff;--cyan:#5de2e6;--pink:#c77dff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#18234a 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#261747 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26304b;background:#090d1bd9;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.logo{font-weight:950;letter-spacing:1.6px;font-size:19px}.logo span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1200px;margin:auto;padding:28px clamp(14px,3vw,32px) 60px}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 10px}.hero p{margin:0;color:var(--muted);max-width:650px}.pill{border:1px solid #365077;color:#a9c8ff;background:#14213c;border-radius:999px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:18px}.panel{background:linear-gradient(145deg,#141b30,#0f1527);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px #0003}.panel h2{font-size:17px;margin:0 0 15px}.field{margin:13px 0}.field label{display:block;color:#c4cce0;font-size:13px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#090f20;border:1px solid #303d5d;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}.field textarea{min-height:96px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6c8cff22}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;background:#263452;color:white}.btn.primary{background:linear-gradient(110deg,#637fff,#925fff);color:white}.btn.cyan{background:#163b48;color:#9cf6f3;border:1px solid #28616c}.btn:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.previewWrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.stage{width:min(100%,300px);aspect-ratio:9/16;background:#050812;border-radius:18px;overflow:hidden;border:1px solid #405078;position:relative;box-shadow:0 15px 40px #0008}.stage canvas{width:100%;height:100%;display:block}.stageLabel{position:absolute;top:10px;left:10px;background:#050812b8;border:1px solid #ffffff2b;border-radius:7px;padding:4px 7px;font-size:10px;letter-spacing:1px}
+.stats{flex:1;min-width:180px}.stat{background:#0a1020;border:1px solid #293653;border-radius:12px;padding:12px;margin-bottom:9px}.stat b{display:block;font-size:19px}.stat span{color:var(--muted);font-size:12px}
+.sceneList{display:grid;gap:10px;margin-top:14px}.scene{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:12px;background:#0b1223;border:1px solid #293653;border-radius:12px}.sceneNum{width:58px;height:74px;border-radius:8px;background:linear-gradient(160deg,#263d70,#5b397c);display:grid;place-items:center;font-weight:900;font-size:18px}.scene h3{margin:0 0 3px;font-size:14px}.scene p{margin:0;color:#b4bfd8;font-size:12px}.scene small{color:#7f91b7}
+.scriptBox{white-space:pre-wrap;background:#090f20;border:1px solid #293653;padding:14px;border-radius:12px;color:#e8edff;min-height:120px;font-size:13px}
+.note{border-left:3px solid var(--cyan);padding:10px 12px;background:#0b1c28;border-radius:0 9px 9px 0;color:#c3e9ec;font-size:12px;margin-top:14px}
+footer{text-align:center;color:#7683a2;font-size:12px;margin-top:28px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.previewWrap{justify-content:center}.stats{min-width:100%}}@media(max-width:500px){header{padding:15px}.row{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
 </head>
 <body>
-  <main class="app">
-    <div class="stage-wrap">
-      <svg id="scene" viewBox="0 0 700 420" role="img" aria-label="Vector Gojo headbop and Hollow Purple animation">
-        <defs>
-          <radialGradient id="blueGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#e0f2fe" />
-            <stop offset="45%" stop-color="#38bdf8" />
-            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.1" />
-          </radialGradient>
-
-          <radialGradient id="redGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffe4e6" />
-            <stop offset="45%" stop-color="#fb7185" />
-            <stop offset="100%" stop-color="#be123c" stop-opacity="0.1" />
-          </radialGradient>
-
-          <radialGradient id="purpleGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#faf5ff" />
-            <stop offset="35%" stop-color="#e879f9" />
-            <stop offset="72%" stop-color="#7e22ce" />
-            <stop offset="100%" stop-color="#3b0764" stop-opacity="0.08" />
-          </radialGradient>
-
-          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        <!-- Ambient aura behind character -->
-        <circle id="aura" cx="270" cy="225" r="110" fill="#7c3aed" opacity="0.08" />
-
-        <!-- Torso & high collar -->
-        <g id="torsoGroup">
-          <path d="M 195 420 L 212 285 Q 270 265 328 285 L 345 420 Z" fill="#171929" stroke="#2c304d" stroke-width="3" />
-          <path d="M 232 282 L 270 335 L 308 282" fill="none" stroke="#313659" stroke-width="5" stroke-linejoin="round" />
-          <rect x="234" y="252" width="72" height="34" rx="10" fill="#1e2238" stroke="#383e66" stroke-width="3" />
-        </g>
-
-        <!-- Head & spiky hair rig -->
-        <g id="headGroup" transform="translate(270, 178)">
-          <!-- Back hair spikes -->
-          <polygon points="-58,-18 -88,-32 -52,-38" fill="#e2e8f0" />
-          <polygon points="58,-18 88,-32 52,-38" fill="#e2e8f0" />
-
-          <!-- Face -->
-          <path d="M -46 -32 Q -46 36 0 46 Q 46 36 46 -32 Q 46 -58 0 -58 Q -46 -58 -46 -32 Z"
-                fill="#fde6d8" stroke="#1e1b2e" stroke-width="3" />
-
-          <!-- Blindfold & glowing eyes hint -->
-          <rect x="-48" y="-22" width="96" height="22" rx="6" fill="#111322" stroke="#282d4a" stroke-width="2" />
-          <circle cx="-18" cy="-11" r="4" fill="#38bdf8" opacity="0.85" />
-          <circle cx="18" cy="-11" r="4" fill="#38bdf8" opacity="0.85" />
-
-          <!-- Smirk -->
-          <path d="M -10 22 Q 4 28 15 20" fill="none" stroke="#1e1b2e" stroke-width
+<header><div><div class="logo">IN THIS TOWN <span>AI</span></div><div class="tag">ROBLOX-STYLE SHORTS STUDIO</div></div><div class="pill">FREE • NO ACCOUNT</div></header>
+<main>
+<section class="hero"><div><h1>Make your next<br><span style="color:var(--cyan)">story go viral.</span></h1><p>Create an original town mystery, turn it into a scene-by-scene storyboard, preview a blocky animated short and export a video file — all in this browser.</p></div><div class="pill">VERTICAL 9:16</div></section>
+<div class="layout">
+<section class="panel">
+<h2>01 / Build your story</h2>
+<div class="field"><label for="idea">Story idea (or leave blank for a surprise)</label><textarea id="idea" placeholder="Example: In this town, nobody is allowed to look at the moon..."></textarea></div>
+<div class="row">
+<div class="field"><label for="duration">Video length</label><select id="duration"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" selected>60 seconds</option></select></div>
+<div class="field"><label for="mood">Story vibe</label><select id="mood"><option value="mystery">Mysterious</option><option value="scary">Scary (not gory)</option><option value="funny">Funny twist</option><option value="crazy">Unexpected / crazy</option></select></div>
+</div>
+<div class="field"><label for="heroName">Main character name</label><input id="heroName" value="Alex" maxlength="20"></div>
+<div class="btns"><button class="btn primary" id="generate">✨ Generate my story</button><button class="btn" id="surprise">🎲 Surprise me</button></div>
+<div class="hint">Works offline after this page has loaded. Story generation uses built-in templates — no paid AI credits.</div>
+<h2 style="margin-top:25px">02 / Narration script</h2>
+<div class="scriptBox" id="script">Your story script will appear here...</div>
+<div class="btns"><button class="btn cyan" id="speak">▶ Play narration</button><button class="btn" id="stopVoice">■ Stop voice</button><button class="btn" id="copyScript">Copy script</button></div>
+<div class="note">Narration uses your tablet's built-in text-to-speech voice. The exported video contains animated scenes and subtitles; voice playback is separate, so you can add a voiceover in CapCut for free.</div>
+</section>
+<section class="panel">
+<h2>03 / Animated Shorts preview</h2>
+<div class="previewWrap">
+<div class="stage"><canvas id="screen" width="540" height="960"></canvas><div class="stageLabel">PREVIEW • 9:16</div></div>
+<div class="stats">
+<div class="stat"><b id="sceneCount">6</b><span>STORY SCENES</span></div>
+<div class="stat"><b id="durationStat">60s</b><span>TARGET LENGTH</span></div>
+<div class="stat"><b>720 × 1280</b><span>VIDEO EXPORT SIZE</span></div>
+<div class="btns" style="display:grid"><button class="btn primary" id="playPreview">▶ Play preview</button><button class="btn cyan" id="export">⬇ Export video (WebM)</button></div>
+<div class="hint" id="exportHint">Export records the animated storyboard in real time. Keep this tab open until it finishes.</div>
+</div>
+</div>
+<h2 style="margin-top:24px">04 / Scene plan</h2>
+<div class="sceneList" id="scenes"><div class="scene"><div class="sceneNum">01</div><div><h3>Waiting for your story...</h3><p>Generate a story to build your scenes.</p></div></div></div>
+</section>
+</div>
+<footer>IN THIS TOWN AI • Made for creating stories, not copying someone else's video.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('screen'),ctx=canvas.getContext('2d');
+let current={title:'The Midnight Rule',script:'',scenes:[],duration:60},raf=0,recording=false;
+const templates={
+mystery:[
+['The rule','In this town, nobody is allowed to open their curtains after midnight.'],
+['The strange thing','Everyone follows the rule. Everyone except '+ 'NAME'+'.'],
+['The discovery','One night, NAME sees a light blinking from the empty house across the road.'],
+['The clue','The next morning, a note is waiting outside the door. It says: “Stop looking outside.”'],
+['The twist','But NAME lives alone. And the handwriting on the note is exactly the same as theirs.'],
+['The ending','Then the doorbell rings. The camera shows NAME standing outside.']
+],
+scary:[
+['The rule','In this town, you must never answer a knock after 3 AM.'],
+['The exception','One night, NAME hears three knocks. Then a voice whispers their name.'],
+['The warning','They check the door camera. Nobody is there.'],
+['The mistake','A message appears on the screen: “I can see you watching.”'],
+['The reveal','NAME turns around. Their bedroom door is slowly opening.'],
+['The ending','Then three knocks come from inside the wardrobe.']
+],
+funny:[
+['The rule','In this town, everyone has to wear a hat to leave the house.'],
+['The problem','NAME forgets their hat and gets chased by the town's extremely serious hat police.'],
+['The escape','They hide in a shop and grab the first hat they can find.'],
+['The surprise','It is a giant birthday cake hat. The whole town starts cheering.'],
+['The twist','The mayor arrives and announces NAME has broken the biggest rule of all.'],
+['The ending','They are now the official hat inspector. Their first job? Inspect the mayor.']
+],
+crazy:[
+['The rule','In this town, every time someone sneezes, the whole town changes places.'],
+['The chaos','NAME sneezes once. Their house is suddenly on top of the school.'],
+['The experiment','They try to hold in another sneeze, but the tickle gets worse.'],
+['The twist','A tiny sneeze sends the entire town upside down.'],
+['The reveal','Everyone looks at NAME. The mayor says, “You are the chosen one.”'],
+['The ending','Then NAME sneezes again. The town disappears.']
+]};
+function makeStory(){
+ const name=$('heroName').value.trim()||'Alex', mood=$('mood').value, idea=$('idea').value.trim(), duration=+$('duration').value;
+ let lines=(templates[mood]||templates.mystery).map(x=>[x[0],x[1].replaceAll('NAME',name)]);
+ if(idea){lines[0][1]=idea;lines[1][1]=`Everyone in town knows the rule. But ${name} is about to discover why it exists.`;}
+ if(duration===30)lines=lines.slice(0,4); else if(duration===45)lines=lines.slice(0,5);
+ const expanded=lines.map((x,i)=>({title:x[0],text:x[1],seconds:Math.round(duration/lines.length),index:i}));
+ const script=expanded.map((s,i)=>`${String(i+1).padStart(2,'0')} — ${s.title.toUpperCase()}\n${s.text}`).join('\n\n');
+ current={title:lines[0][1].slice(0,42),script,scenes:expanded,duration};
+ $('script').textContent=script;$('sceneCount').textContent=expanded.length;$('durationStat').textContent=duration+'s';
+ $('scenes').innerHTML=expanded.map((s,i)=>`<div class="scene"><div class="sceneNum">${String(i+1).padStart(2,'0')}</div><div><h3>${esc(s.title)} <small>• ${s.seconds}s</small></h3><p>${esc(s.text)}</p></div></div>`).join('');
+ drawScene(0,0);
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+function block(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+function drawScene(index,progress){
+ const s=current.scenes[index]||{title:'IN THIS TOWN',text:'Generate a story to begin.'};
+ const t=progress, night=true;
+ const sky=ctx.createLinearGradient(0,0,0,960);sky.addColorStop(0,'#111b3c');sky.addColorStop(.6,'#27345b');sky.addColorStop(1,'#101728');ctx.fillStyle=sky;ctx.fillRect(0,0,540,960);
+ // moon, stars
+ ctx.fillStyle='#f2edcf';ctx.beginPath();ctx.arc(420,155,48,0,Math.PI*2);ctx.fill();
+ for(let i=0;i<38;i++){ctx.fillStyle='#dce8ff';ctx.globalAlpha=.3+(i%4)*.15;ctx.fillRect((i*83+29)%530,(i*137+21)%380,3,3);}ctx.globalAlpha=1;
+ // distant skyline
+ for(let i=0;i<8;i++){let x=i*78-20,h=170+(i*47)%130;block(x,550-h,65,h,'#202d4b');for(let j=0;j<4;j++)for(let k=0;k<4;k++)if((i+j+k)%3!==0)block(x+12+k*12,565-h+j*24,5,9,'#f5d77a');}
+ // ground / road
+ block(0,650,540,310,'#18243a');block(0,765,540,195,'#222b3d');block(260,765,8,195,'#d6d4a0');
+ // foreground houses
+ for(let i=0;i<3;i++){let x=20+i*185;block(x,590,145,170,'#37496b');ctx.fillStyle='#27344f';ctx.beginPath();ctx.moveTo(x-12,590);ctx.lineTo(x+72,510);ctx.lineTo(x+157,590);ctx.closePath();ctx.fill();block(x+20,630,35,45,'#f4d77a');block(x+88,630,35,45,'#a5d7e8');block(x+58,690,32,70,'#182039');}
+ // blocky avatar moves slightly
+ let ax=245+Math.sin(progress*6)*9, ay=610+Math.sin(progress*8)*3;
+ block(ax-28,ay+88,22,75,'#202b4c');block(ax+7,ay+88,22,75,'#202b4c');
+ block(ax-38,ay+35,78,65,'#4f8cce');block(ax-52,ay+42,16,58,'#d6a276');block(ax+40,ay+42,16,58,'#d6a276');
+ block(ax-25,ay-18,52,54,'#d9a77e');block(ax-29,ay-24,58,16,'#28324b');block(ax-14,ay+1,6,6,'#171a27');block(ax+11,ay+1,6,6,'#171a27');
+ // scene title + caption
+ rounded(28,54,484,54,14,'#070b19bb');ctx.fillStyle='#9cf6f3';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText('IN THIS TOWN...',270,89);
+ rounded(26,790,488,132,18,'#060a17eF');ctx.fillStyle='#ffffff';ctx.font='bold 26px system-ui';wrapText(s.text,270,835,438,34,3);
+ ctx.fillStyle='#9baaca';ctx.font='16px system-ui';ctx.fillText(`SCENE ${index+1} / ${current.scenes.length}`,270,950);
+}
+function wrapText(text,x,y,maxWidth,lineHeight,maxLines){let words=text.split(' '),line='',lines=[];for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>maxWidth&&n>0){lines.push(line.trim());line=words[n]+' ';}else line=test;}if(line)lines.push(line.trim());lines=lines.slice(0,maxLines);if(lines.length===maxLines&&words.length>0)lines[lines.length-1]=lines[lines.length-1].replace(/[.,!?]?$/,'…');lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));}
+function animatePreview(){
+ cancelAnimationFrame(raf);let start=performance.now(),total=current.duration*1000;
+ function frame(now){let elapsed=now-start,per=total/current.scenes.length,idx=Math.min(current.scenes.length-1,Math.floor(elapsed/per)),p=(elapsed%per)/per;drawScene(idx,p);if(elapsed<total)raf=requestAnimationFrame(frame);else drawScene(current.scenes.length-1,1);}
+ raf=requestAnimationFrame(frame);
+}
+$('generate').onclick=makeStory;$('surprise').onclick=()=>{$('idea').value='';$('mood').value=['mystery','scary','funny','crazy'][Math.floor(Math.random()*4)];makeStory();};
+$('playPreview').onclick=()=>{if(!current.scenes.length)makeStory();animatePreview();};
+$('speak').onclick=()=>{if(!current.script)makeStory();if(!('speechSynthesis'in window)){alert('Text-to-speech is not supported in this browser.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(current.scenes.map(s=>s.text).join(' '));u.rate=.92;u.pitch=.88;speechSynthesis.speak(u);};
+$('stopVoice').onclick=()=>speechSynthesis?.cancel();
+$('copyScript').onclick=async()=>{if(!current.script)makeStory();try{await navigator.clipboard.writeText(current.script);$('copyScript').textContent='Copied!';setTimeout(()=>$('copyScript').textContent='Copy script',1500);}catch(e){alert('Select and copy the script text instead.');}};
+$('export').onclick=async()=>{
+ if(!current.scenes.length)makeStory();
+ if(!canvas.captureStream||!window.MediaRecorder){alert('Video export is not supported in this browser. Try Chrome.');return;}
+ if(recording)return;recording=true;$('export').disabled=true;$('exportHint').textContent='Recording your short... keep this page open.';
+ const stream=canvas.captureStream(30);let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+ let rec;try{rec=new MediaRecorder(stream,{mimeType:mime});}catch(e){rec=new MediaRecorder(stream);}
+ let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='in-this-town-short.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);stream.getTracks().forEach(t=>t.stop());recording=false;$('export').disabled=false;$('exportHint').textContent='Video exported! Add your narration in CapCut if you want a voiceover.';};
+ rec.start();let start=performance.now(),total=current.duration*1000,per=total/current.scenes.length;
+ function capture(now){let elapsed=now-start,idx=Math.min(current.scenes.length-1,Math.floor(elapsed/per)),p=(elapsed%per)/per;drawScene(idx,p);if(elapsed<total)requestAnimationFrame(capture);else{drawScene(current.scenes.length-1,1);setTimeout(()=>rec.stop(),500);}}
+ requestAnimationFrame(capture);
+};
+makeStory();
+</script>
+</body>
+</html>
